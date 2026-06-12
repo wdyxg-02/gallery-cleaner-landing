@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相册管家 - Gallery Cleaner</title>
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-light: #3B82F6;
+            --bg-dark: #0F172A;
+            --bg-card: #1E293B;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent: #38BDF8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: radial-gradient(ellipse at center top, rgba(37, 99, 235, 0.15) 0%, transparent 60%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #60A5FA 0%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 24px;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 20px;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 48px;
+            color: var(--text-primary);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Screenshots Section */
+        .screenshots {
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .screenshots h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .screenshots .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            font-size: 1.1rem;
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .screenshot-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .screenshot-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .screenshot-card .caption {
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* How it Works */
+        .how-it-works {
+            padding: 80px 20px;
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 48px;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .tech-stack h2 {
+            font-size: 2.5rem;
+            margin-bottom: 32px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tech-tag {
+            padding: 10px 20px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Download Section */
+        .download {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .download h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .download p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .features h2,
+            .screenshots h2,
+            .how-it-works h2,
+            .tech-stack h2,
+            .download h2 {
+                font-size: 2rem;
+            }
+
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div class="badge">开源 · 免费 · 隐私安全</div>
+            <h1>相册管家</h1>
+            <p class="subtitle">Gallery Cleaner</p>
+            <p class="description">
+                智能相册清理工具，帮你快速发现重复图片、相似图片、模糊照片和大文件视频，
+                一键释放手机存储空间。
+            </p>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>核心功能</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>智能扫描</h3>
+                    <p>一键扫描手机相册，自动识别重复图片、相似图片、模糊照片和大文件视频，帮你快速释放存储空间。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>多维度检测</h3>
+                    <p>支持6种扫描类型：重复图片、相似图片、模糊图片、视频大文件、系统截屏、应用截屏，全面覆盖。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>智能分组</h3>
+                    <p>相似图片智能分组，按相似度分级显示（90%+、80%+、70%+等），帮你精准选择需要清理的图片。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>隐私安全</h3>
+                    <p>所有处理在本地完成，无需联网，不上传任何数据，完全保护你的隐私安全。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>精美界面</h3>
+                    <p>Material Design 3 风格，支持深色/浅色主题切换，中英文双语支持，操作简单直观。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>高效处理</h3>
+                    <p>基于 C++ Native 和多线程并行扫描，快速处理海量图片，6000+张图片也能轻松应对。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screenshots">
+        <div class="container">
+            <h2>应用截图</h2>
+            <p class="subtitle">简洁直观的操作界面</p>
+            <div class="screenshot-grid">
+                <div class="screenshot-card">
+                    <img src="微信图片_20260612142223_34_92.jpg" alt="首页" loading="lazy">
+                    <div class="caption">首页 - 存储概览与一键扫描</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="微信图片_20260612142218_31_92.jpg" alt="扫描类型" loading="lazy">
+                    <div class="caption">选择扫描类型</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="微信图片_20260612142215_30_92.jpg" alt="扫描结果" loading="lazy">
+                    <div class="caption">扫描结果 - 智能分组</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="微信图片_20260612142221_33_92.jpg" alt="历史记录" loading="lazy">
+                    <div class="caption">扫描历史记录</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="微信图片_20260612142214_29_92.jpg" alt="深色模式" loading="lazy">
+                    <div class="caption">深色模式</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="微信图片_20260612142213_28_92.jpg" alt="设置" loading="lazy">
+                    <div class="caption">设置 - 主题与语言</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="微信图片_20260612142220_32_92.jpg" alt="浅色设置" loading="lazy">
+                    <div class="caption">浅色模式设置</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2>使用方法</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>选择扫描类型</h3>
+                    <p>点击首页"一键智能扫描"按钮，选择要扫描的类型</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>智能扫描</h3>
+                    <p>应用自动扫描手机相册，分析图片内容并分组</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>选择清理</h3>
+                    <p>查看扫描结果，选择要删除的图片，一键清理释放空间</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-stack">
+        <div class="container">
+            <h2>技术栈</h2>
+            <div class="tech-tags">
+                <span class="tech-tag">Kotlin</span>
+                <span class="tech-tag">Jetpack Compose</span>
+                <span class="tech-tag">Material Design 3</span>
+                <span class="tech-tag">C++ / NDK</span>
+                <span class="tech-tag">ExoPlayer</span>
+                <span class="tech-tag">Coil</span>
+                <span class="tech-tag">Multi-Module</span>
+                <span class="tech-tag">Coroutines</span>
+                <span class="tech-tag">Flow</span>
+                <span class="tech-tag">Android 8.0+</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="download" id="download">
+        <div class="container">
+            <h2>立即开始清理</h2>
+            <p>释放你的手机存储空间，让相册更整洁</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2026 相册管家 Gallery Cleaner · 
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
